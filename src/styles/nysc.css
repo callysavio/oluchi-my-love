@@ -1,0 +1,477 @@
+/* ============ NYSC palette ============ */
+@theme {
+  --color-service: #1f7a4d;
+  --color-service-deep: #0d3f28;
+  --color-service-soft: #e7f3ec;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate3d(var(--dx), 115vh, 0) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes rain-fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.9; }
+  50% { transform: translate3d(var(--sway), 50vh, 0) rotate(calc(var(--rot) * 0.5)); }
+  92% { opacity: 0.9; }
+  100% { transform: translate3d(calc(var(--sway) * -0.6), 108vh, 0) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes ribbon-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes chip-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(31 122 77 / 0.45); }
+  70% { box-shadow: 0 0 0 12px rgb(31 122 77 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track,
+  .hero-chip,
+  .thanks-item[aria-pressed="true"] .thanks-tick {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .nysc {
+    @apply relative overflow-x-clip bg-ivory;
+  }
+
+  /* ---------- Confetti burst (always inside a relative container) ---------- */
+  .confetti {
+    @apply pointer-events-none absolute inset-0 z-5 overflow-hidden motion-reduce:hidden;
+    & i {
+      @apply absolute block;
+      top: -6%;
+      left: var(--x);
+      width: var(--w);
+      height: var(--h);
+      background: var(--c);
+      border-radius: var(--r);
+      opacity: 0;
+      animation: confetti-fall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) 1 forwards;
+    }
+    @media (max-width: 640px) {
+      & i:nth-child(even) {
+        display: none;
+      }
+    }
+  }
+
+  /* ---------- Continuous confetti: small, sparse, see-through, never blocks taps ---------- */
+  .nysc-rain {
+    @apply pointer-events-none invisible fixed inset-0 z-35 overflow-hidden opacity-0 transition-[opacity,visibility] duration-700 motion-reduce:hidden;
+    & i {
+      @apply absolute top-0 block;
+      left: var(--x);
+      width: var(--w);
+      height: var(--h);
+      background: var(--c);
+      border-radius: var(--r);
+      opacity: 0;
+      animation: rain-fall var(--dur) linear var(--delay) infinite;
+      animation-play-state: paused;
+    }
+    &.is-on {
+      @apply visible opacity-70;
+      & i {
+        animation-play-state: running;
+      }
+    }
+    @media (max-width: 640px) {
+      & i:nth-child(n + 9) {
+        display: none;
+      }
+    }
+  }
+  .rain-toggle {
+    @apply invisible fixed left-4 z-45 inline-flex h-11 items-center gap-2 rounded-full border border-champagne bg-ivory/90 px-4 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-wine opacity-0 shadow-soft backdrop-blur-md transition duration-300 motion-reduce:hidden max-[480px]:w-11 max-[480px]:justify-center max-[480px]:px-0;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color: transparent;
+    &.is-visible {
+      @apply visible opacity-100;
+    }
+    &[aria-pressed="false"] svg {
+      @apply opacity-45;
+    }
+    & span {
+      @apply max-[480px]:sr-only;
+    }
+  }
+
+  /* ---------- Ribbon ---------- */
+  .nysc-ribbon {
+    @apply relative z-2 overflow-hidden border-y border-gold bg-gold py-3 text-service-deep;
+  }
+  .ribbon-track {
+    @apply flex w-max;
+    animation: ribbon-scroll 40s linear infinite;
+  }
+  .ribbon-row {
+    @apply flex shrink-0 items-center;
+    & li {
+      @apply text-[0.78rem] font-semibold uppercase tracking-[0.28em] whitespace-nowrap;
+      &::after {
+        content: "✦";
+        margin: 0 2rem;
+      }
+    }
+  }
+
+  /* ---------- Dark green stage (banner + finale) ---------- */
+  .nysc-dark {
+    @apply relative isolate overflow-hidden text-ivory;
+    background:
+      radial-gradient(40rem 30rem at 85% 8%, rgb(232 176 74 / 0.28), transparent 60%),
+      radial-gradient(34rem 26rem at 0% 100%, rgb(244 182 194 / 0.16), transparent 60%),
+      radial-gradient(rgb(255 255 255 / 0.07) 1.5px, transparent 1.5px),
+      linear-gradient(160deg, #0b3d26, #14633d 55%, #0d3f28);
+    background-size: auto, auto, 26px 26px, auto;
+    & .eyebrow {
+      @apply text-champagne;
+    }
+  }
+  .btn.nysc-btn {
+    @apply inline-flex items-center justify-center gap-3 border-gold bg-gold font-semibold text-service-deep hover:-translate-y-0.5 hover:bg-ivory hover:text-service-deep;
+  }
+
+  /* ---------- Banner ---------- */
+  .nysc-banner {
+    @apply pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(8rem,15vw,12rem)];
+  }
+  .nysc-banner-grid {
+    @apply grid grid-cols-[1.15fr_0.85fr] items-center gap-[clamp(2.5rem,6vw,5rem)] max-[860px]:grid-cols-1;
+  }
+  .nysc-copy {
+    @apply max-[860px]:order-2 max-[860px]:text-center;
+    & .eyebrow {
+      @apply max-[860px]:mx-auto;
+    }
+  }
+  .nysc-seal {
+    @apply mb-6 grid size-16 place-items-center rounded-full border border-gold/70 bg-gold/15 text-gold max-[860px]:mx-auto;
+    box-shadow: 0 0 0 6px rgb(232 176 74 / 0.12);
+  }
+  .nysc-script {
+    @apply -mt-1 font-script leading-none text-gold;
+    font-size: clamp(3rem, 9vw, 5.6rem);
+  }
+  .nysc-banner h2 {
+    @apply mt-3 text-ivory;
+    font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+    & em {
+      @apply block font-normal text-gold;
+    }
+  }
+  .nysc-sub {
+    @apply mt-5 max-w-[520px] text-[1.05rem] text-ivory/80 max-[860px]:mx-auto;
+  }
+  .nysc-copy .nysc-btn {
+    @apply mt-8;
+  }
+
+  .nysc-portrait {
+    @apply relative mx-auto w-full max-w-[400px] max-[860px]:order-1 max-[860px]:max-w-[270px];
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute -inset-3 rounded-t-[999px] rounded-b-[34px] border border-gold/70;
+    }
+    &::after {
+      content: "";
+      @apply pointer-events-none absolute -inset-8 -z-1 rounded-[999px] bg-gold/20 blur-2xl;
+    }
+    & .arch {
+      border: 6px solid rgb(255 255 255 / 0.9);
+    }
+  }
+  .nysc-portrait-tag {
+    @apply absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-gold px-5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] whitespace-nowrap text-service-deep shadow-soft;
+  }
+
+  /* Banner portrait: double-tap surprise */
+  .portrait-btn {
+    @apply block w-full border-0 bg-transparent p-0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nysc-hint {
+    @apply mt-9 hidden text-center text-[0.7rem] uppercase tracking-[0.18em] text-champagne/90;
+  }
+  @media (hover: none) {
+    .nysc-hint {
+      display: block;
+    }
+  }
+
+  .nysc-stats {
+    @apply mt-[clamp(3rem,7vw,5rem)] grid grid-cols-3 gap-3 min-[700px]:mx-auto min-[700px]:max-w-[760px] min-[700px]:gap-5;
+  }
+  .nysc-stat {
+    @apply flex flex-col items-center rounded-2xl border border-white/20 bg-white/10 px-2 py-4 text-center backdrop-blur-sm min-[700px]:py-6;
+    & strong {
+      @apply font-serif font-medium leading-none text-gold;
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+    }
+    & span {
+      @apply mt-2 text-[0.68rem] uppercase tracking-[0.14em] text-ivory/80 min-[700px]:text-[0.74rem];
+    }
+  }
+
+  /* ---------- Letter (overlaps the banner) ---------- */
+  .nysc-message {
+    @apply relative z-10 -mt-[clamp(5rem,11vw,8rem)] pb-[clamp(2rem,5vw,4rem)];
+  }
+  .paper.nysc-letter {
+    @apply mx-auto mt-0 max-w-[820px] border-t-4 border-t-gold;
+  }
+  .paper-inner .nysc-letter-label {
+    @apply mb-5 inline-flex items-center gap-2 font-sans text-[0.72rem] font-medium uppercase tracking-[0.22em] text-service;
+  }
+  .paper-inner .nysc-pull {
+    @apply mx-auto my-8 max-w-[560px] border-y border-gold/60 py-6 text-center font-serif leading-[1.2] text-service italic;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+  }
+
+  /* ---------- Shared block spacing ---------- */
+  .nysc-block {
+    @apply py-[clamp(3.5rem,8vw,6rem)];
+  }
+
+  /* ---------- Photo wall (masonry; photos are never cropped) ---------- */
+  .nysc-masonry {
+    @apply columns-2 gap-3 min-[900px]:columns-3 min-[900px]:gap-5;
+  }
+  .nysc-shot {
+    @apply mb-3 break-inside-avoid min-[900px]:mb-5;
+  }
+  .nysc-shot-btn {
+    @apply relative block w-full overflow-hidden rounded-2xl border-[5px] border-white bg-white p-0 shadow-soft transition duration-500 hover:-translate-y-1;
+    & .smart-img,
+    & .img-placeholder {
+      @apply rounded-xl transition-transform duration-700 ease-soft;
+    }
+    &:hover .smart-img {
+      @apply scale-105;
+    }
+    &:hover {
+      box-shadow: 0 26px 60px -24px rgb(31 122 77 / 0.55);
+    }
+  }
+  .nysc-shot-icon {
+    @apply pointer-events-none absolute right-2.5 bottom-2.5 grid size-8 place-items-center rounded-full bg-ivory/90 text-service opacity-0 transition duration-300;
+  }
+  .nysc-shot-btn:hover .nysc-shot-icon,
+  .nysc-shot-btn:focus-visible .nysc-shot-icon {
+    @apply opacity-100;
+  }
+
+  /* ---------- Videos (clearly separate from photos) ---------- */
+  .nysc-reels-band {
+    @apply bg-service-soft;
+  }
+  .reels {
+    @apply relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-5 pb-4 min-[900px]:mx-0 min-[900px]:grid min-[900px]:snap-none min-[900px]:grid-cols-2 min-[900px]:items-start min-[900px]:gap-6 min-[900px]:overflow-visible min-[900px]:px-0 min-[1120px]:grid-cols-4;
+    scrollbar-width: none;
+  }
+  .reel {
+    @apply w-[76%] max-w-[340px] shrink-0 snap-center min-[900px]:mx-auto min-[900px]:w-full;
+  }
+  .reel-frame {
+    @apply relative rounded-[1.5rem] border border-service/30 bg-ivory p-1.5 shadow-soft;
+    & .video-poster,
+    & .video-el,
+    & .img-placeholder {
+      @apply rounded-[1.15rem];
+    }
+    & .poster-fallback {
+      background: linear-gradient(160deg, var(--color-service), var(--color-gold));
+    }
+  }
+  .reel-badge {
+    @apply pointer-events-none absolute top-4 left-4 z-3 inline-flex items-center gap-1.5 rounded-full bg-service-deep/85 px-3 py-1 text-[0.66rem] font-medium uppercase tracking-[0.18em] text-ivory;
+  }
+  .reels-hint {
+    @apply mt-2 text-center text-[0.78rem] uppercase tracking-[0.18em] text-service min-[900px]:hidden;
+  }
+
+  /* Video carousel dots (phones and tablets only) */
+  .reel-dots {
+    @apply mt-1 flex items-center justify-center min-[900px]:hidden;
+  }
+  .reel-dot {
+    @apply relative grid size-8 place-items-center bg-transparent;
+    -webkit-tap-highlight-color: transparent;
+    &::after {
+      content: "";
+      @apply size-2 rounded-full bg-service/30 transition-all duration-300;
+    }
+    &[aria-current="true"]::after {
+      @apply w-6 bg-service;
+    }
+  }
+
+  /* ---------- Next chapter ---------- */
+  .nysc-next {
+    @apply bg-cream/80;
+  }
+  .nysc-assure {
+    @apply mx-auto mb-12 max-w-[680px] text-center text-[1.05rem] text-muted;
+  }
+  .nysc-lead {
+    @apply mb-4 font-serif leading-tight text-wine italic;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .wishes {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5;
+  }
+  .wish {
+    @apply rounded-2xl border border-champagne bg-ivory p-7 transition duration-400 hover:-translate-y-1 hover:shadow-soft;
+    & h3 {
+      @apply mt-4 mb-2 text-[1.55rem];
+    }
+    & p {
+      @apply text-[0.98rem] text-muted;
+    }
+  }
+  .wish-icon {
+    @apply grid size-12 place-items-center rounded-full bg-service-soft text-service;
+  }
+  .nysc-verse {
+    @apply mx-auto mt-12 max-w-[720px] rounded-2xl border border-gold/60 bg-ivory px-6 py-8 text-center min-[700px]:px-10;
+    & blockquote {
+      @apply m-0 font-serif leading-[1.5] text-ink italic;
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+    }
+    & cite {
+      @apply mt-4 block text-[0.74rem] font-medium uppercase tracking-[0.2em] text-rose-deep not-italic;
+    }
+  }
+
+  /* ---------- Gratitude ---------- */
+  .thanks-card {
+    @apply relative mx-auto max-w-[760px] overflow-hidden rounded-3xl border border-champagne bg-ivory p-5 shadow-soft min-[700px]:p-9;
+  }
+  .thanks-bar {
+    @apply mb-5 h-1.5 overflow-hidden rounded-full bg-champagne/60;
+    & i {
+      @apply block h-full rounded-full transition-[width] duration-500;
+      width: calc(var(--p, 0) * 100%);
+      background: linear-gradient(90deg, var(--color-gold), var(--color-service));
+    }
+  }
+  .thanks-list {
+    @apply grid gap-3;
+  }
+  .thanks-item {
+    @apply flex min-h-16 w-full items-center gap-4 rounded-2xl border border-champagne bg-ivory px-4 py-3 text-left font-serif text-[1.15rem] leading-snug text-ink transition duration-300 hover:border-service/50 min-[700px]:text-[1.25rem];
+    &[aria-pressed="true"] {
+      @apply border-service bg-service-soft;
+    }
+  }
+  .thanks-tick {
+    @apply grid size-8 shrink-0 place-items-center rounded-full border-2 border-champagne text-transparent transition duration-300;
+  }
+  .thanks-item[aria-pressed="true"] .thanks-tick {
+    @apply border-service bg-service text-ivory;
+    animation: pop 0.4s ease-out;
+  }
+  .thanks-count {
+    @apply mt-5 text-center font-serif text-[1.2rem] text-service italic;
+  }
+
+  /* ---------- Finale ---------- */
+  .nysc-finale {
+    @apply py-[clamp(4.5rem,11vw,8rem)] text-center;
+  }
+  .finale-inner {
+    @apply mx-auto flex max-w-[720px] flex-col items-center;
+  }
+  .finale-line {
+    @apply font-serif leading-[1.05] text-ivory;
+    font-size: clamp(2.4rem, 8vw, 5rem);
+  }
+  .finale-line-gold {
+    @apply text-gold italic;
+  }
+  .finale-text {
+    @apply mt-6 text-[1.08rem] text-ivory/85;
+  }
+  .nysc-finale .signature {
+    @apply mt-6 text-gold;
+  }
+  .nysc-finale .nysc-btn {
+    @apply mt-8;
+  }
+
+  /* ---------- Hero "congratulations" chip ---------- */
+  .hero-chip {
+    @apply mb-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-service px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ivory shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-service-deep;
+    animation: chip-pulse 2.6s ease-out infinite;
+  }
+
+  /* ---------- Photo viewer: double-tap zoom, pan, swipe ---------- */
+  .lightbox {
+    touch-action: manipulation;
+  }
+  .lb-stage {
+    @apply max-h-[76vh] max-w-[min(92vw,1100px)] overflow-auto overscroll-contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    & .smart-img {
+      cursor: zoom-in;
+    }
+  }
+  .lb-figure.is-zoomed .lb-stage {
+    @apply h-[76vh] w-[min(92vw,1100px)];
+    & .smart-img {
+      cursor: zoom-out;
+    }
+  }
+  .lightbox .lb-figure.is-zoomed .lb-stage .smart-img {
+    @apply h-auto max-h-none w-[220%] max-w-none;
+  }
+  .lb-zoom {
+    @apply left-4;
+    top: max(1rem, env(safe-area-inset-top));
+  }
+  .lb-hint {
+    @apply hidden text-center text-[0.66rem] uppercase tracking-[0.12em] text-ivory/60;
+  }
+  @media (hover: none) {
+    .lb-hint {
+      display: block;
+    }
+  }
+
+  /* ---------- "Now playing" note ---------- */
+  .music-toast {
+    @apply pointer-events-none fixed right-4 z-45 translate-y-2 rounded-full border border-champagne bg-ivory/95 px-4 py-2 text-[0.78rem] text-wine opacity-0 shadow-soft transition duration-500 empty:hidden;
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.4rem);
+    &:not(:empty) {
+      @apply translate-y-0 opacity-100;
+    }
+  }
+
+  /* ---------- Welcome screen: fits small phones with the new message ---------- */
+  .welcome-message {
+    @apply max-w-[460px] text-[1.02rem] leading-relaxed text-ink/85 max-[760px]:text-[0.95rem];
+  }
+  div.welcome {
+    @apply max-[760px]:grid-rows-[34%_1fr];
+  }
+  div.welcome .welcome-text {
+    @apply max-[760px]:justify-start max-[760px]:gap-3 max-[760px]:overflow-y-auto max-[760px]:px-6 max-[760px]:py-5;
+  }
+  @media (max-height: 640px) {
+    div.welcome .welcome-hint {
+      display: none;
+    }
+  }
+}

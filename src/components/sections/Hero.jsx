@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, PartyPopper } from "lucide-react";
 import SmartImage from "../common/SmartImage";
 import FlowerCorner from "../decor/FlowerCorner";
 import HeroBubbles from "../decor/HeroBubbles";
@@ -32,7 +32,7 @@ export default function Hero() {
                     transition={{ duration: 1.2, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
                     <SmartImage file={image} alt={imageAlt} ratio="4 / 5" priority className="arch" />
-                    <span className="hero-tag">{site.fullName}</span>
+                    <span className="hero-tag">{site.petName}</span>
                 </motion.div>
 
                 <motion.div
@@ -41,6 +41,9 @@ export default function Hero() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 1.1, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
+                    <a href="#nysc" className="hero-chip">
+  <PartyPopper size={16} aria-hidden="true" /> Congratulations on your Passing Out
+</a>
                     <p className="eyebrow">{eyebrow}</p>
                     <h1>
                         {title} <em>{titleEmphasis}</em>

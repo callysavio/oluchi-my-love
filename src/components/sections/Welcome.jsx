@@ -5,9 +5,7 @@ import FloatingGarden from "../decor/FloatingGarden";
 import { site } from "../../data/site";
 
 export default function Welcome({ onOpen }) {
-  const { eyebrow, title, button, image } = site.welcome;
-  const script = site.welcome.script ?? "With all my love";
-  const hint = site.welcome.hint ?? "Best enjoyed with sound on";
+  const { eyebrow, title, button, image, script, message, hint } = site.welcome;
 
   return (
     <motion.div
@@ -35,7 +33,7 @@ export default function Welcome({ onOpen }) {
           className="eyebrow"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
         >
           {eyebrow}
         </motion.p>
@@ -44,7 +42,7 @@ export default function Welcome({ onOpen }) {
           className="welcome-title"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 1 }}
+          transition={{ delay: 0.7, duration: 1 }}
         >
           {title}
         </motion.h1>
@@ -53,17 +51,27 @@ export default function Welcome({ onOpen }) {
           className="welcome-script"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
+          transition={{ delay: 1.1, duration: 1 }}
         >
           {script}
         </motion.p>
 
+        <motion.p
+          className="welcome-message"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, duration: 0.9 }}
+        >
+          {message}
+        </motion.p>
+
         <motion.button
+          type="button"
           className="btn btn-primary btn-glow"
           onClick={onOpen}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
+          transition={{ delay: 1.7, duration: 0.8 }}
           autoFocus
         >
           {button}
@@ -73,7 +81,7 @@ export default function Welcome({ onOpen }) {
           className="welcome-hint"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
+          transition={{ delay: 2.1, duration: 1 }}
         >
           <Music2 size={16} aria-hidden="true" /> {hint}
         </motion.p>

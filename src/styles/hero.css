@@ -105,8 +105,8 @@
       border: 6px solid rgb(255 255 255 / 0.88);
     }
   }
-  .hero-tag {
-    @apply absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-ivory/95 px-6 py-1 font-script text-[1.7rem] whitespace-nowrap text-wine shadow-soft;
+   .hero-tag {
+    @apply absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-ivory/95 px-6 py-2 font-sans text-[0.8rem] font-medium tracking-[0.2em] whitespace-nowrap text-wine shadow-soft;
   }
 
   /* Text card: light frosted glass so the photo still shows around and through it */

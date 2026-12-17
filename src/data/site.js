@@ -2,15 +2,26 @@
 export const site = {
   herName: "Obiamaka 💕",
   fullName: "Rita Chiaha",
-  yourName: "Nnachi", // <- appears in the letter signature and closing
+  yourName: "Nnachi", 
+  petName: "God's Masterpiece 😍",
 
   welcome: {
-    eyebrow: "A little something for you",
-    title: "Obiamaka 💕, My Greatest Treasure",
-    script: "With all my love", // <- NEW: handwritten line under the title
-    hint: "Best enjoyed with sound on",
-    button: "Open Your Love Story",
+    eyebrow: "For You, My Greatest Treasure",
+    title: "Congratulations, Rita!",
+    script: "You did it, Corper Rita",
+    message:
+      "You have completed your national service, and I could not be prouder of you. Today is your day, so open this and let me celebrate you properly.",
+    button: "Open Your Surprise",
+    hint: "Turn your sound on for the full experience",
     image: "rita/portrait-01.jpg",
+  },
+
+  // Two songs, both in src/assets/audio/
+  //  congrats -> plays when she opens the page
+  //  love     -> takes over when she leaves the NYSC section (or taps "Continue to our story")
+  music: {
+    congrats: { file: "cece-winans-the-goodness-of-god.mp3", title: "Congratulations" },
+    love: { file: "all-of-me.mp3", title: "Our love song" },
   },
 
   hero: {
@@ -22,14 +33,6 @@ export const site = {
     image: "rita/hero-bg.jpeg",
     imageAlt: "Portrait of Rita",
     background: "rita/portrait-02.jpeg",
-  },
-
-  // Optional background music. Put an audio file in src/assets/audio/ and write its name here.
-  // If the file does not exist, the music button simply does not appear.
-  // Music NEVER autoplays; Rita has to tap the button.
-  music: {
-    file: "until_i_found_you.mp3",
-    title: "our song",
   },
 
   nav: [

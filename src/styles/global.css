@@ -2,6 +2,7 @@
 @import "./garden.css";
 @import "./nav.css";
 @import "./hero.css";
+@import "./nysc.css";
 
 /* ============ Design tokens (generate utilities like bg-wine, font-serif, shadow-soft) ============ */
 @theme {

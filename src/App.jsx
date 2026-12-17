@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import MusicToggle from "./components/common/MusicToggle";
 import FloatingGarden from "./components/decor/FloatingGarden";
 import Hero from "./components/sections/Hero";
+import Nysc from "./components/sections/Nysc";
 import About from "./components/sections/About";
 import Letters from "./components/sections/Letters";
 import Abuja from "./components/sections/Abuja";
@@ -34,6 +35,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Nysc />
         <About />
         <Letters />
         <Abuja />
