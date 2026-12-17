@@ -50,13 +50,13 @@ export default function Hero() {
                     </h1>
                     <p className="lead">{intro}</p>
 
-                    <div className="hero-actions">
-                        <a href="#letters" className="btn btn-primary">
+                    <div className="hero-actions"> 
+                        {/* <a href="#letters" className="btn btn-primary">
                             Read My Letter
-                        </a>
-                        <a href="#about" className="scroll-cue">
+                        </a> */}
+                     <a href="#nysc" className="scroll-cue">
                             Scroll gently <ChevronDown size={18} />
-                        </a>
+                     </a>
                     </div>
                 </motion.div>
             </div>
