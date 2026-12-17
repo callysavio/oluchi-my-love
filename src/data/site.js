@@ -8,7 +8,7 @@ export const site = {
   welcome: {
     eyebrow: "For You, My Greatest Treasure",
     title: "Congratulations, Rita!",
-    script: "You did it, Corper Rita",
+    script: "You Made it, my love 💕",
     message:
       "You have completed your national service, and I could not be prouder of you. Today is your day, so open this and let me celebrate you properly.",
     button: "Open Your Surprise",

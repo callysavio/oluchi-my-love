@@ -459,19 +459,23 @@
     }
   }
 
-  /* ---------- Welcome screen: fits small phones with the new message ---------- */
+   /* ---------- Welcome screen: big portrait on phones ---------- */
   .welcome-message {
     @apply max-w-[460px] text-[1.02rem] leading-relaxed text-ink/85 max-[760px]:text-[0.95rem];
   }
+
+  /* On phones the screen becomes one scrollable column: portrait first, then the message */
   div.welcome {
-    @apply max-[760px]:grid-rows-[34%_1fr];
+    @apply max-[760px]:flex max-[760px]:flex-col max-[760px]:overflow-y-auto;
+  }
+  div.welcome .welcome-photo {
+    @apply max-[760px]:shrink-0 max-[760px]:px-0 max-[760px]:pt-8 max-[760px]:pb-5;
+  }
+  div.welcome .welcome-arch {
+    @apply max-[760px]:aspect-[4/4.8] max-[760px]:h-auto max-[760px]:w-[80%] max-[760px]:max-w-[440px];
   }
   div.welcome .welcome-text {
-    @apply max-[760px]:justify-start max-[760px]:gap-3 max-[760px]:overflow-y-auto max-[760px]:px-6 max-[760px]:py-5;
-  }
-  @media (max-height: 640px) {
-    div.welcome .welcome-hint {
-      display: none;
-    }
+    @apply max-[760px]:shrink-0 max-[760px]:justify-start max-[760px]:gap-3 max-[760px]:overflow-visible max-[760px]:px-6 max-[760px]:pt-3;
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
   }
 }
