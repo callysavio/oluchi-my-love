@@ -7,7 +7,7 @@ export const forever = {
     "I do not have every answer about the road ahead. But I know who I want beside me on it, and I will keep working, and praying, to be a man worthy of you.",
     "Take all the time you need. There is no pressure in any of this, only my honesty and my hope.",
   ],
-  photo: "rita/closing.jpg",
+  photo: "rita/closing2.jpeg",
   photoAlt: "A closing portrait of Rita",
   quote:
     "Of all the beautiful things life has given me, knowing you is, and will always be, one of my greatest blessings.",

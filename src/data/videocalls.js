@@ -9,12 +9,12 @@ export const callsIntro = {
 };
 
 export const callScreenshots = [
-  { id: "c1", file: "videocalls/call-01.jpg", alt: "Screenshot from a video call with Rita", caption: "Seeing your face", ratio: "9 / 19" },
-  { id: "c2", file: "videocalls/call-02.jpg", alt: "Screenshot from a video call", caption: "", ratio: "3 / 4" },
-  { id: "c3", file: "videocalls/call-03.jpg", alt: "Screenshot of Rita smiling on a call", caption: "That smile, even through a screen", ratio: "9 / 19" },
-  { id: "c4", file: "videocalls/call-04.jpg", alt: "Screenshot from a video call", caption: "", ratio: "3 / 4" },
-  { id: "c5", file: "videocalls/call-05.jpg", alt: "Screenshot from a video call", caption: "Still together", ratio: "9 / 16" },
-  { id: "c6", file: "videocalls/call-06.jpg", alt: "Screenshot from a video call", caption: "", ratio: "9 / 19" },
+  { id: "c1", file: "videocalls/call-01.jpeg", alt: "Screenshot from a video call with Rita", caption: "Seeing your face", ratio: "9 / 19" },
+  { id: "c2", file: "videocalls/call-02.jpeg", alt: "Screenshot from a video call", caption: "", ratio: "3 / 4" },
+  { id: "c3", file: "videocalls/call-03.jpeg", alt: "Screenshot of Rita smiling on a call", caption: "That smile, even through a screen", ratio: "9 / 19" },
+  { id: "c4", file: "videocalls/call-04.jpeg", alt: "Screenshot from a video call", caption: "", ratio: "3 / 4" },
+  { id: "c5", file: "videocalls/call-05.jpeg", alt: "Screenshot from a video call", caption: "Still together", ratio: "9 / 16" },
+  { id: "c6", file: "videocalls/call-06.jpeg", alt: "Screenshot from a video call", caption: "", ratio: "9 / 19" },
 ];
 
 export const callNotes = [

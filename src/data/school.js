@@ -11,7 +11,7 @@ export const yearsIntro = {
 export const schoolMemories = [
   {
     id: "s1",
-    file: "school/school-01.jpg",
+    file: "school/school-01.jpeg",
     alt: "A school photograph",
     date: "Year to add",
     title: "Chapter one",
@@ -20,7 +20,7 @@ export const schoolMemories = [
   },
   {
     id: "s2",
-    file: "school/school-02.jpg",
+    file: "school/school-03.jpg",
     alt: "Rita during school days",
     date: "Year to add",
     title: "Chapter two",
@@ -29,7 +29,7 @@ export const schoolMemories = [
   },
   {
     id: "s3",
-    file: "school/school-03.jpg",
+    file: "school/school-02.jpeg",
     alt: "Rita and me at school",
     date: "Year to add",
     title: "Chapter three",
