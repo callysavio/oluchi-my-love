@@ -2,7 +2,7 @@
 export const site = {
   herName: "Obiamaka 💕",
   fullName: "Rita Chiaha",
-  yourName: "Nnachi", 
+  yourName: "Nnachi",
   petName: "God's Masterpiece 😍",
 
   welcome: {
@@ -16,12 +16,21 @@ export const site = {
     image: "rita/portrait-01.jpg",
   },
 
-  // Two songs, both in src/assets/audio/
+  // MUSIC (files go in src/assets/audio/)
   //  congrats -> plays when she opens the page
-  //  love     -> takes over when she leaves the NYSC section (or taps "Continue to our story")
+  //  love     -> a playlist that starts when she leaves the NYSC section (or taps
+  //              "Continue to our story"). It plays in this order, then starts again from the first.
+  //              Add, remove or reorder songs freely. A song whose file is missing is skipped.
   music: {
-    congrats: { file: "cece-winans-the-goodness-of-god.mp3", title: "Congratulations" },
-    love: { file: "all-of-me.mp3", title: "Our love song" },
+    congrats: {
+      file: "cece-winans-the-goodness-of-god.mp3",
+      title: "Congratulations",
+    },
+    love: [
+      { file: "all-of-me.mp3", title: "All of Me" },
+      { file: "a-thousand-years.mp3", title: "A Thousand Years" },
+      { file: "perfect.mp3", title: "Perfect" },
+    ],
   },
 
   hero: {

@@ -9,22 +9,28 @@ const MAX_VOLUME = 0.45;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const GESTURES = ["pointerup", "touchend", "keydown", "click"];
 
+// Only songs whose files actually exist are used.
+const CONGRATS_URL = audioUrl(site.music.congrats.file);
+const LOVE_TRACKS = site.music.love
+  .map((t) => ({ ...t, url: audioUrl(t.file) }))
+  .filter((t) => t.url);
+
 /**
- * Song 1 (congratulations) plays from the start; song 2 (love song) crossfades in once she has
- * scrolled past the NYSC section, or when she taps "Continue to our story".
+ * Song 1 (congratulations) plays first. Once she scrolls past the NYSC section, or taps
+ * "Continue to our story", it crossfades into the love playlist, which plays in order and
+ * starts again from the first song after the last one.
  *
  * Phones block sound until the first tap, so: we try on load, and if blocked we start on her
- * first tap (the "Open Your Surprise" button). On that same tap the second song is "primed",
- * so it is allowed to start later without another tap. If she turns music off, it stays off.
+ * first tap ("Open Your Surprise"). On that same tap the love songs are "primed", so they are
+ * allowed to start later without another tap. If she turns music off, it stays off.
  */
 export default function MusicToggle() {
-  const srcCongrats = audioUrl(site.music.congrats.file);
-  const srcLove = audioUrl(site.music.love.file);
-
   const audios = useRef({ congrats: null, love: null });
   const controller = useRef(null);
   const [playing, setPlaying] = useState(false);
-  const [track, setTrack] = useState(srcCongrats ? "congrats" : "love");
+  const [nowTitle, setNowTitle] = useState(
+    CONGRATS_URL ? site.music.congrats.title : LOVE_TRACKS[0]?.title ?? ""
+  );
   const [toast, setToast] = useState("");
   const { passed } = useSectionState("nysc");
 
@@ -33,11 +39,16 @@ export default function MusicToggle() {
     if (!els.congrats && !els.love) return undefined;
 
     let phase = els.congrats ? "congrats" : "love";
+    let loveIdx = 0;
     let userPaused = false;
     let isPlaying = false;
     let armed = false;
     let toastTimer;
+    let warmer = null; // quietly loads the next song so there is no gap
     const fades = new Map();
+
+    // One audio element plays every love song (we swap its source), which keeps phones happy.
+    if (els.love) els.love.src = LOVE_TRACKS[0].url;
 
     const setUi = (on) => {
       isPlaying = on;
@@ -61,6 +72,13 @@ export default function MusicToggle() {
       fades.set(audio, id);
     };
 
+    const preloadNext = () => {
+      if (LOVE_TRACKS.length < 2) return;
+      warmer = new Audio();
+      warmer.preload = "auto";
+      warmer.src = LOVE_TRACKS[(loveIdx + 1) % LOVE_TRACKS.length].url;
+    };
+
     const begin = async (name, ms) => {
       const audio = els[name];
       if (!audio) return false;
@@ -70,6 +88,7 @@ export default function MusicToggle() {
         audio.volume = 0;
         await audio.play();
         fade(audio, MAX_VOLUME, ms);
+        if (name === "love") preloadNext();
         return true;
       } catch {
         delete audio.dataset.live;
@@ -134,22 +153,39 @@ export default function MusicToggle() {
       GESTURES.forEach((ev) => window.removeEventListener(ev, onGesture));
     }
 
-    const announce = () => {
-      setToast(`Now playing: ${site.music.love.title}`);
+    const announce = (title) => {
+      setToast(`Now playing: ${title}`);
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => setToast(""), 4200);
     };
+
+    // A love song finished: play the next one, and after the last go back to the first.
+    const onLoveEnded = async () => {
+      if (userPaused || !els.love) return;
+      loveIdx = (loveIdx + 1) % LOVE_TRACKS.length;
+      const next = LOVE_TRACKS[loveIdx];
+      els.love.src = next.url;
+      setNowTitle(next.title);
+      const ok = await begin("love", 1500);
+      if (ok) announce(next.title);
+      else {
+        setUi(false);
+        arm();
+      }
+    };
+    els.love?.addEventListener("ended", onLoveEnded);
 
     const toLove = () => {
       if (phase === "love" || !els.love) return;
       const previous = phase;
       phase = "love";
-      setTrack("love");
+      const first = LOVE_TRACKS[loveIdx];
+      setNowTitle(first.title);
       if (userPaused) return; // she turned music off: stay silent, but remember the song
       if (isPlaying) {
         end(previous, 1800);
         begin("love", 2500).then((ok) => {
-          if (ok) announce();
+          if (ok) announce(first.title);
           else {
             setUi(false);
             arm();
@@ -157,7 +193,7 @@ export default function MusicToggle() {
         });
       } else {
         arm();
-        start().then((ok) => ok && announce());
+        start().then((ok) => ok && announce(first.title));
       }
     };
 
@@ -188,32 +224,32 @@ export default function MusicToggle() {
       clearTimeout(toastTimer);
       fades.forEach((id) => clearInterval(id));
       window.removeEventListener(MUSIC_LOVE, toLove);
+      els.love?.removeEventListener("ended", onLoveEnded);
+      warmer = null;
       Object.values(els).forEach((a) => a?.pause());
     };
   }, []);
 
-  // She scrolled past the NYSC section -> switch to the love song.
+  // She scrolled past the NYSC section -> switch to the love songs.
   useEffect(() => {
     if (passed) controller.current?.toLove();
   }, [passed]);
 
-  if (!srcCongrats && !srcLove) return null;
-
-  const title = site.music[track].title;
+  if (!CONGRATS_URL && LOVE_TRACKS.length === 0) return null;
 
   return (
     <>
-      {srcCongrats && (
-        <audio ref={(el) => (audios.current.congrats = el)} src={srcCongrats} loop preload="auto" />
+      {CONGRATS_URL && (
+        <audio ref={(el) => (audios.current.congrats = el)} src={CONGRATS_URL} loop preload="auto" />
       )}
-      {srcLove && <audio ref={(el) => (audios.current.love = el)} src={srcLove} loop preload="auto" />}
+      {LOVE_TRACKS.length > 0 && <audio ref={(el) => (audios.current.love = el)} preload="auto" />}
 
       <button
         type="button"
         className="music-btn"
         onClick={() => controller.current?.toggle()}
         aria-pressed={playing}
-        aria-label={playing ? `Turn off music (${title})` : "Turn on music"}
+        aria-label={playing ? `Turn off music (${nowTitle})` : "Turn on music"}
       >
         {playing && <span className="music-ring" aria-hidden="true" />}
         {playing ? (
@@ -226,7 +262,7 @@ export default function MusicToggle() {
         ) : (
           <VolumeX size={20} aria-hidden="true" />
         )}
-        <span className="music-label">{playing ? title : "Music off"}</span>
+        <span className="music-label">{playing ? nowTitle : "Music off"}</span>
       </button>
 
       <p className="music-toast" role="status">
