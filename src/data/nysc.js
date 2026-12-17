@@ -24,14 +24,14 @@ export const nysc = {
     button: "Celebrate Rita",
     stats: [
       { value: "NYSC", label: "Completed" },
-      { value: "17 Dec", label: "Passing out day" },
-      { value: "Next", label: "Nursing internship" },
+      { value: "17th Dec", label: "Passing out day" },
+      { value: "Next", label: "Internship" },
     ],
   },
 
   // The large portrait beside the headline
   featured: {
-    file: "nysc/featured.jpg",
+    file: "nysc/nysc-13.jpeg",
     alt: "Rita on her passing out day",
     tag: "Passed Out",
   },

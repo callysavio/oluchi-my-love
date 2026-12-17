@@ -37,6 +37,7 @@ export const site = {
 
   nav: [
     { id: "hero", label: "Home" },
+    { id: "nysc", label: "NYSC" },
     { id: "about", label: "About You" },
     { id: "letters", label: "Letters" },
     {
