@@ -19,9 +19,9 @@ export const site = {
     titleEmphasis: "You are one of them, Rita.",
     intro:
       "I made this for you because a message was not enough. Here are the things I admire about you: your heart, your faith, your mind, your kindness, and the quiet elegance in everything you do. You are so much more than what the eye sees, and I wanted you to see yourself the way I do.",
-    image: "rita/portrait-02.jpg",
+    image: "rita/hero-bg.jpeg",
     imageAlt: "Portrait of Rita",
-    background: "rita/hero-bg.jpeg", // <- NEW: the background picture
+    background: "rita/portrait-02.jpeg",
   },
 
   // Optional background music. Put an audio file in src/assets/audio/ and write its name here.
